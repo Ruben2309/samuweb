@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panadería El Campo</title>
+<meta name="description" content="Panadería Anisam: pan, bollería y dulces recién hechos cada día.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root {
+  --accent: #D9992F;   /* dorado de corteza: cámbialo aquí */
+  --ink: #17261D;
+  --green: #1E3B2A;
+  --ground: #F2F4EF;
+  --muted: #4A5A4F;
+  --soft: #B9C7BD;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+a { color: inherit; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+.display { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; }
+.h2 {
+  font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4.5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Cabecera */
+.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
+.logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+.logo small { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.logo strong { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; color: var(--green); }
+nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 500; font-size: 17px; }
+nav a { padding: 10px 0; }
+
+/* Portada */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 56px; }
+.hero-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-weight: 800; font-size: clamp(42px, 7vw, 88px); line-height: 0.98; letter-spacing: -0.03em; color: var(--green); text-wrap: balance; }
+.lead { max-width: 520px; font-size: 20px; color: var(--muted); }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; font-weight: 700; text-decoration: none; border-radius: 4px; }
+.btn:hover { text-decoration: none; filter: brightness(0.95); }
+.btn-primary { background: var(--accent); color: var(--ink); }
+.btn-outline { border: 2px solid var(--green); color: var(--green); }
+.hero-pic { flex: 1 1 380px; min-width: 0; }
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: flex; align-items: center; justify-content: center; text-align: center; background: #DDE3D8; color: var(--muted); font-size: 16px; }
+
+/* Bandas */
+.band-dark { background: var(--green); color: var(--ground); }
+.stack { display: flex; flex-direction: column; }
+
+/* Galería */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.galeria figure { margin: 0; }
+.galeria .photo { background: #2B4C39; color: var(--soft); }
+.soft { color: var(--soft); }
+
+/* Productos */
+.productos { display: flex; flex-wrap: wrap; gap: 0 48px; }
+.producto { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 28px 0; border-top: 1px solid #B9C4BB; }
+.producto-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.producto h3 { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: var(--green); }
+.precio { font-weight: 700; color: var(--muted); }
+.producto p { color: var(--muted); }
+
+/* Nosotros */
+.nosotros { background: #E4E9E0; }
+.nosotros .photo { background: #CBD4C6; }
+.about { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+.about-pic { flex: 1 1 380px; min-width: 0; }
+.about-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.about-text p { max-width: 560px; color: var(--muted); }
+
+/* Horario y contacto */
+.info { display: flex; flex-wrap: wrap; gap: 48px; }
+.info-col { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 0; border-top: 1px solid #4B6656; }
+.row:last-child { border-bottom: 1px solid #4B6656; }
+.contact { display: flex; flex-direction: column; gap: 16px; }
+.contact strong { color: var(--ground); }
+
+/* Pie */
+footer { background: var(--ink); color: var(--soft); font-size: 15px; }
+.footer-in { max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header">
+    <a class="logo" href="#inicio"><small>Panadería</small><strong>El campo</strong></a>
+    <nav>
+      <a href="#galeria">Galería</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#horario">Horario</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicio">
+    <div class="wrap hero">
+      <div class="hero-text">
+        <p class="eyebrow">Pan y bollería del día</p>
+        <h1>Pan recién horneado, cada mañana.</h1>
+        <p class="lead">La panaderia es fundada en el año 2000 y desde entonces llevamos todo este tiempo haciendo pan de masa madre durarero y saludable.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#productos">Ver productos</a>
+          <a class="btn btn-outline" href="#horario">Horario y ubicación</a>
+        </div>
+      </div>
+      <div class="hero-pic">
+        <!-- Para poner tu foto: sustituye este div por <img class="photo" src="foto-pan.jpg" alt="Pan recién salido del horno"> -->
+        <img class="photo" src="abuelo_samu.jpeg" alt="Pan recién salido del horno">
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="band-dark">
+    <div class="wrap stack" style="gap: 40px; padding-top: 72px; padding-bottom: 72px;">
+      <div class="stack" style="gap: 12px; max-width: 640px;">
+        <h2 class="h2">Nuestro pan y reposteria</h2>
+        <p class="soft">Un vistazo a lo que sale de nuestro horno cada día.</p>
+      </div>
+      <!-- Para poner tus fotos: sustituye cada <div class="photo"> por
+           <img class="photo" src="tu-foto.jpg" alt="Descripción de la foto">
+           Para añadir más, copia un bloque <figure>...</figure> entero y pégalo debajo. -->
+      <div class="galeria">
+        <img class="photo" src="barra larga.jpeg" alt="Descripción de la foto">
+          <img class="photo" src="barra pan.jpeg" alt="Descripción de la foto">
+        <img class="photo" src="mas_pan.jpeg" alt="Descripción de la foto">
+       <img class="photo" src="horno.jpeg" alt="Descripción de la foto">
+       <img class="photo" src="pan redondo.jpeg" alt="Descripción de la foto">
+        <img class="photo" src="reposteria.jpeg" alt="Descripción de la foto">
+        <img class="photo" src="mas reposteria.jpeg" alt="Descripción de la foto">
+        <img class="photo" src="mas_reposteria.jpeg" alt="Descripción de la foto">
+      </div>
+    </div>
+  </section>
+
+  <section id="productos">
+    <div class="wrap stack" style="gap: 48px;">
+      <h2 class="h2" style="color: var(--green);">Lo que hacemos</h2>
+      <div class="productos">
+        <div class="producto">
+          <div class="producto-top"><h3>Barras y panes del día</h3><span class="precio">Desde [PRECIO] €</span></div>
+          <p>El pan de cada día, crujiente por fuera y tierno por dentro.</p>
+        </div>
+        <div class="producto">
+          <div class="producto-top"><h3>Hogazas</h3><span class="precio">Desde [PRECIO] €</span></div>
+          <p>Piezas grandes de corteza gruesa, para compartir en la mesa.</p>
+        </div>
+        <div class="producto">
+          <div class="producto-top"><h3>Bollería</h3><span class="precio">Desde [PRECIO] €</span></div>
+          <p>Cruasanes, palmeras y bollos para el desayuno y la merienda.</p>
+        </div>
+        <div class="producto">
+          <div class="producto-top"><h3>Dulces y repostería</h3><span class="precio">Desde [PRECIO] €</span></div>
+          <p>Pastas, magdalenas y dulces de temporada, hechos en casa.</p>
+        </div>
+        <div class="producto">
+          <div class="producto-top"><h3>Tartas por encargo</h3><span class="precio">Desde [PRECIO] €</span></div>
+          <p>Para cumpleaños y celebraciones. Encárgala con [N] días de antelación.</p>
+        </div>
+        <div class="producto">
+          <div class="producto-top"><h3>Pedidos para eventos</h3><span class="precio">Consultar</span></div>
+          <p>Pan, bocadillos y bandejas para comidas de empresa, bodas y reuniones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="nosotros">
+    <div class="wrap about">
+      <div class="about-pic">
+        <!-- Para poner tu foto: sustituye este div por <img class="photo" src="obrador.jpg" alt="Nuestro obrador"> -->
+        <img class="photo" src="pan redondo.jpeg" alt="Pan recién salido del horno">
+      </div>
+      <div class="about-text">
+        <h2 class="h2" style="color: var(--green);">Quiénes somos</h2>
+        <p>Panadería Anisam nació en [AÑO] con una idea sencilla: hacer buen pan y ofrecerlo a los vecinos cada mañana.</p>
+        <p>[CONTAR AQUÍ LA HISTORIA: quién hornea, desde cuándo, qué os hace diferentes, qué ingredientes usáis.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="horario" class="band-dark">
+    <div class="wrap info">
+      <div class="info-col">
+        <h2 class="h2">Horario</h2>
+        <div class="stack">
+          <div class="row"><span>Lunes a Sábados</span><b>[08:00] – [14:30] [17:00] - [20:30]</b></div>
+          <div class="row"><span>Domingos y festivos</span><b>[8:00] – [14:00]</b></div>
+        </div>
+      </div>
+      <div class="info-col" id="contacto">
+        <h2 class="h2">Dónde estamos</h2>
+        <div class="contact">
+          <p style="font-size: 20px;">[Calle caamino los urrutias, 39]<br>[30366] [El Algar]</p>
+          <p class="soft">Teléfono y WhatsApp para encargos: <strong>[663 78 94 74]</strong></p>
+          <p class="soft">Correo: <strong>[CORREO ELECTRÓNICO]</strong></p>
+          <p class="soft">Instagram: <strong>[@panaderia_elcampo]</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-in">
+    <span>© 2026 Panadería El Campo</span>
+    <span>Pan y bollería hechos cada día</span>
+  </div>
+</footer>
+
+</body>
+</html>
